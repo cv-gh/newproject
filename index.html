@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo App</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #f4f4f4; display: flex; justify-content: center; padding: 40px; }
+        .container { background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); width: 100%; max-width: 500px; }
+        h1 { text-align: center; margin-bottom: 20px; color: #333; }
+        .input-row { display: flex; gap: 10px; margin-bottom: 20px; }
+        input[type="text"] { flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 4px; font-size: 16px; }
+        button { padding: 10px 20px; background: #4CAF50; color: #fff; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; }
+        button:hover { background: #45a049; }
+        ul { list-style: none; }
+        li { display: flex; align-items: center; justify-content: space-between; padding: 12px; border-bottom: 1px solid #eee; }
+        li.done span { text-decoration: line-through; color: #999; }
+        li span { flex: 1; cursor: pointer; }
+        .delete-btn { background: #e74c3c; padding: 5px 10px; font-size: 14px; }
+        .delete-btn:hover { background: #c0392b; }
+        .empty { text-align: center; color: #aaa; padding: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📝 Todo List</h1>
+        <div class="input-row">
+            <input type="text" id="todoInput" placeholder="Add a new task..." />
+            <button onclick="addTodo()">Add</button>
+        </div>
+        <ul id="todoList"></ul>
+        <p class="empty" id="emptyMsg">No tasks yet. Add one above!</p>
+    </div>
+
+    <script>
+        const input = document.getElementById('todoInput');
+        const list = document.getElementById('todoList');
+        const emptyMsg = document.getElementById('emptyMsg');
+
+        input.addEventListener('keypress', e => { if (e.key === 'Enter') addTodo(); });
+
+        function addTodo() {
+            const text = input.value.trim();
+            if (!text) return;
+
+            const li = document.createElement('li');
+            li.innerHTML = `<span onclick="this.parentElement.classList.toggle('done')">${text}</span>
+                            <button class="delete-btn" onclick="deleteTodo(this)">✕</button>`;
+            list.appendChild(li);
+            input.value = '';
+            updateEmpty();
+        }
+
+        function deleteTodo(btn) {
+            btn.parentElement.remove();
+            updateEmpty();
+        }
+
+        function updateEmpty() {
+            emptyMsg.style.display = list.children.length === 0 ? 'block' : 'none';
+        }
+    </script>
+</body>
+</html>
